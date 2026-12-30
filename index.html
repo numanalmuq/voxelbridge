@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e19">
+  <title>VoxelBridge 0.6 — Ekspor dunia Minecraft ke 3D di Android</title>
+  <meta name="description" content="Ubah bangunan Minecraft Java dan Bedrock menjadi model 3D di Android. Pilih area, edit blok, lalu ekspor ke GLB, OBJ atau STL langsung di HP.">
+  <meta property="og:title" content="VoxelBridge — Dari Minecraft ke model 3D">
+  <meta property="og:description" content="Pilih area, edit blok, dan ekspor bangunanmu langsung dari HP Android.">
+  <meta property="og:image" content="og.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/voxel.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/lato-900.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/qrcode.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="island.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="wa" viewBox="0 0 24 24">
+      <path d="M21.7 11.8a9.6 9.6 0 0 1-14.2 8.5L2 21.8l1.5-5.3a9.6 9.6 0 1 1 18.2-4.7Z"/>
+      <path fill="currentColor" stroke="none" d="M8.1 6.7Q7.4 6.7 7 7.4c-1 1.1-.9 2.6-.1 4 1.7 2.8 4 4.9 7.2 5.7 1.2.3 3.4-.5 3.4-2.3 0-.3-.1-.4-.5-.6l-2.1-1c-.3-.2-.6-.1-.8.2l-1 1.1c-.2.2-.4.2-.7.1a8.3 8.3 0 0 1-3.5-3.1c-.1-.3-.1-.4.1-.6l.8-1c.2-.2.2-.4.1-.7l-1-2.2c-.1-.3-.3-.3-.8-.3Z"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4c0 1.2.8 2 2 2h14c1.2 0 2-.8 2-2v-4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M10 7.8v8.4l6.6-4.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="android" viewBox="0 0 24 24"><path d="m5 4 3.2 5M19 4l-3.2 5"/><path fill-rule="evenodd" fill="currentColor" stroke="none" d="M.8 18a11.2 11.2 0 0 1 22.4 0Zm6.5-6.5a1.1 1.1 0 1 0 .01 2.2 1.1 1.1 0 0 0-.01-2.2Zm9.4 0a1.1 1.1 0 1 0 .01 2.2 1.1 1.1 0 0 0-.01-2.2Z"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M6 6C3 7 1 9 1 11c0 3 4.8 5 11 5s11-2 11-5c0-2-2-4-5-5M9 12l4 4-4 4"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 15 12-12q1.5-1.5 3 0l2 2q1.5 1.5 0 3L9 20l-6 1 1-6ZM14 5l5 5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="burger" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+  </svg>
+  <a class="skip" href="#beranda">Lewati navigasi</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#beranda"><img src="assets/voxel.svg" width="36" height="40" alt="">VoxelBridge</a>
+      <nav id="menu" aria-label="Utama">
+        <a href="#beranda" aria-current="location">Beranda</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#cara">Cara pakai</a>
+        <a href="#ekspor">Format</a>
+        <a href="#tanya">FAQ</a>
+        <a class="nav-mobile" href="#unduh">Unduh APK</a>
+      </nav>
+      <a class="channel btn" href="https://whatsapp.com/channel/0029Vb8wbl82kNFqsRoxpf1R" target="_blank" rel="noopener noreferrer" aria-label="Saluran WhatsApp VoxelBridge"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg><span><span class="long">Saluran </span>WhatsApp</span></a>
+      <button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu navigasi"><svg class="icon" aria-hidden="true"><use href="#burger"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="beranda" class="hero" aria-label="VoxelBridge untuk Android">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="wrap stage">
+        <div class="intro">
+          <a class="version" href="#versi" aria-label="Lihat pembaruan v0.6, termasuk tekstur 1:1"><span>v0.6</span> Tekstur 1:1</a>
+          <h1>Ubah dunia<br>Minecraft jadi<br><em>model 3D.</em></h1>
+          <p>Pilih area, edit blok, dan ekspor bangunanmu ke GLB, OBJ, atau STL langsung dari HP.</p>
+          <div class="actions">
+            <a class="btn primary apk" title="Buka folder Google Drive" href="https://drive.google.com/drive/folders/1Qr_dJ5rwhi_8TeLukphLf7iCT_ss4GMD?usp=sharing" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Unduh APK</a>
+            <button class="btn secondary" id="watch" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Tonton demo</button>
+          </div>
+          <div class="meta"><svg class="icon" aria-hidden="true"><use href="#android"/></svg>Android 8.0+ <span>32 &amp; 64-bit</span><span>18,4 MB</span></div>
+        </div>
+        <div class="island-art">
+          <div id="island">
+            <img src="assets/island.webp" width="1440" height="1440" alt="Pulau Lentera, model 3D rumah beratap merah di antara pepohonan dan air terjun" fetchpriority="high" draggable="false">
+            <canvas hidden aria-label="Putar Pulau Lentera dengan menggeser atau menekan tombol panah kiri dan kanan" role="slider" aria-valuemin="0" aria-valuemax="359" aria-valuenow="28" tabindex="0"></canvas>
+          </div>
+          <span class="rotate" hidden><svg class="icon" aria-hidden="true"><use href="#rotate"/></svg>Geser untuk memutar</span>
+        </div>
+      </div>
+    </section>
+    <div class="benefits">
+      <ul class="wrap">
+        <li><img src="assets/grass.svg" alt=""><div>Java &amp; Bedrock<small>Dua edisi Minecraft</small></div></li>
+        <li><img src="assets/diamond.svg" alt=""><div>Tekstur 1:1<small>Resolusi piksel asli</small></div></li>
+        <li><img src="assets/chest.svg" alt=""><div>3 format ekspor<small>GLB, OBJ, dan STL</small></div></li>
+        <li><img src="assets/shield.svg" alt=""><div>Bisa offline<small>Diproses di HP</small></div></li>
+      </ul>
+    </div>
+    <section class="wrap block duo" id="fitur">
+      <div>
+        <div class="eyebrow">Pratinjau &amp; edit</div>
+        <h2>Rapikan sampai<br>ke <em>blok terakhir.</em></h2>
+        <p>Putar bangunanmu dan ketuk blok untuk melihat nama serta koordinatnya. Hapus blok yang menghalangi, pasang penggantinya, atau batalkan perubahan.</p>
+        <p>Semua edit dilakukan pada salinan. Dunia aslimu tetap utuh.</p>
+        <button id="try" class="btn secondary" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#pencil"/></svg>Coba edit blok</button>
+      </div>
+      <figure class="gallery">
+        <div class="shot"><img id="shot" src="assets/dekorasi.webp" loading="lazy" alt="Tangga, lentera, obor, dan batu"></div>
+        <div class="switch" aria-label="Contoh render" role="group">
+          <button aria-pressed="true" data-shot="dekorasi" data-alt="Tangga, lentera, obor, dan batu">Dekorasi</button>
+          <button aria-pressed="false" data-shot="air" data-alt="Balok setengah, tangga, dan air">Slab &amp; air</button>
+          <button aria-pressed="false" data-shot="kelp" data-alt="Kelp di dalam air">Kelp</button>
+        </div>
+        <figcaption>Hasil render VoxelBridge</figcaption>
+      </figure>
+    </section>
+    <section class="tinted" id="cara">
+      <div class="wrap block">
+        <div class="eyebrow">Cara pakai</div>
+        <h2>Dari dunia ke <em>file 3D.</em></h2>
+        <ol class="steps">
+          <li><h3>Impor dunia</h3>Buka file .mcworld, ZIP, atau folder dunia. VoxelBridge mengonversi dunia Java secara otomatis.</li>
+          <li><h3>Tandai area</h3>Geser peta atau isi koordinat. Atur batas ketinggian Y dan simpan penanda agar mudah dibuka lagi.</li>
+          <li><h3>Cek dalam 3D</h3>Putar, perbesar, dan edit blok. Simpan tampilan favoritmu sebagai gambar PNG.</li>
+          <li><h3>Ekspor model</h3>Pilih format dan ukuran per blok. Pertahankan area dan pengaturan pratinjau agar editan ikut tersimpan.</li>
+        </ol>
+        <details class="extra"><summary>Cara menyiapkan file .mcworld dari Bedrock</summary><p>Di Minecraft Bedrock, ketuk <b>Main</b>, lalu ikon pensil di samping dunia. Gulir ke bawah, pilih <b>Ekspor World</b> jika tersedia, dan simpan file .mcworld. Di Android, pilihan ini bisa tidak muncul jika dunia tersimpan di penyimpanan “Aplikasi”. Kamu juga bisa memakai ZIP atau folder dunia yang sudah ada.</p></details>
+      </div>
+    </section>
+    <section class="wrap block duo" id="ekspor">
+      <div>
+        <div class="eyebrow">Format ekspor</div>
+        <h2>Mau bikin <em>apa?</em></h2>
+        <p>Pilih tujuanmu untuk melihat format yang cocok. Unduh contoh Pulau Lentera dari halaman ini untuk mencobanya sendiri.</p>
+        <div class="choices" role="group" aria-label="Tujuan ekspor">
+          <button aria-pressed="true" aria-controls="glb">Render di Blender</button>
+          <button aria-pressed="false" aria-controls="objfile">Edit material</button>
+          <button aria-pressed="false" aria-controls="stl">Cetak 3D</button>
+        </div>
+      </div>
+      <div class="samples" aria-live="polite">
+        <article id="glb">
+          <h3>GLB</h3>
+          <p>Model dan tekstur menyatu dalam satu file. Praktis untuk membuat thumbnail, animasi, atau membagikan bangunanmu.</p>
+          <small>Maks. 750.000 blok atau 250.000 bidang</small>
+          <a class="btn secondary" href="assets/pulau-lentera.glb" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Unduh contoh GLB</a>
+        </article>
+        <article id="objfile" hidden>
+          <h3>OBJ</h3>
+          <p>Ekstrak ZIP lalu buka OBJ. Simpan file material MTL dan tekstur PNG di folder yang sama agar warnanya terbaca.</p>
+          <small>Maks. 1.500.000 blok atau 500.000 bidang</small>
+          <a class="btn secondary" href="assets/pulau-lentera-obj.zip" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Unduh contoh OBJ (ZIP)</a>
+        </article>
+        <article id="stl" hidden>
+          <h3>STL</h3>
+          <p>Simpan bentuk tanpa warna untuk cetak 3D. Buka di slicer untuk memeriksa skala, ketebalan, serta bagian yang perlu penyangga.</p>
+          <small>Maks. 750.000 blok atau 250.000 bidang</small>
+          <a class="btn secondary" href="assets/pulau-lentera.stl" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Unduh contoh STL</a>
+        </article>
+      </div>
+    </section>
+    <section class="tinted" id="unduh">
+      <div class="wrap block">
+        <div class="get">
+          <div>
+            <div class="eyebrow">Android 8.0+ · 18,4 MB</div>
+            <h2>Unduh VoxelBridge <em>0.6</em></h2>
+            <p>Cadangkan duniamu sebelum mencoba versi awal ini.</p>
+            <a class="btn primary apk" title="Buka folder Google Drive" href="https://drive.google.com/drive/folders/1Qr_dJ5rwhi_8TeLukphLf7iCT_ss4GMD?usp=sharing" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Unduh dari Google Drive</a>
+          </div>
+          <figure id="qr" hidden><div role="img" aria-label="Kode QR Google Drive VoxelBridge"></div><figcaption>Pindai dengan kamera HP</figcaption></figure>
+        </div>
+        <details><summary>Cara memasang APK di Android</summary><p>Buka folder Google Drive dari tombol di atas dan unduh APK terbaru. Setelah selesai, buka file .apk lalu pilih <b>Instal</b>. Jika Android meminta izin memasang aplikasi dari sumber ini, cek dahulu asal filenya. Kamu bisa menonaktifkan kembali izin setelah pemasangan selesai.</p></details>
+        <details id="versi"><summary>Apa yang baru di versi 0.6?</summary>
+          <ul>
+            <li>Tekstur 1:1 di GLB dan OBJ. Satu piksel di tekstur Minecraft tetap satu piksel pada hasil ekspor. Warna daun, rumput, dan transparansi air di OBJ juga diperbaiki.</li>
+            <li>Konversi dunia Java lebih hemat memori dan pesan kegagalan lebih jelas.</li>
+            <li>Pilih pratinjau Otomatis, Vulkan, atau OpenGL. Ganti nama proyek tanpa mengubah nama dunia asli.</li>
+            <li>Android 8 dan 9 langsung membuka dialog penyimpanan setelah ekspor. Di Android 10 ke atas, cek folder Download.</li>
+            <li>Salin log dan laporkan masalah lewat email atau WhatsApp dari menu Tentang.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+    <section class="wrap block duo faq" id="tanya">
+      <div>
+        <div class="eyebrow">FAQ</div>
+        <h2>Pertanyaan <em>umum.</em></h2>
+        <label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" id="cari" aria-label="Cari pertanyaan" placeholder="Cari topik, misalnya Java"></label>
+      </div>
+      <div id="questions">
+        <details><summary>Apa saja HP yang didukung?</summary><p>Android 8.0 ke atas dengan prosesor ARM atau x86, baik 32-bit maupun 64-bit. Untuk pratinjau 3D, gunakan Vulkan atau OpenGL ES 3.0.</p></details>
+        <details><summary>Apakah dunia asliku berubah?</summary><p>Tidak. Aplikasi bekerja pada salinan di HP dan bisa digunakan tanpa internet. Ekspor hasil edit sebelum menutup aplikasi. Jangan mengubah area, rentang Y, serta pilihan air dan kaca setelah mengedit.</p></details>
+        <details><summary>Bagaimana cara membuka dunia Java Edition?</summary><p>Pilih ZIP atau folder berisi level.dat dan folder region. VoxelBridge mengonversinya ke Bedrock 1.26.70. Beberapa blok versi lebih baru bisa berubah atau hilang. Data berformat sangat lama bisa dilewati.</p></details>
+        <details><summary>Kenapa tombol Ekspor World tidak muncul?</summary><p>Cek pengaturan penyimpanan Minecraft Bedrock. Dunia di penyimpanan “Aplikasi” kadang tidak bisa diekspor langsung. Kalau kamu punya file .mcworld, ZIP, atau folder dunia, langsung buka di VoxelBridge.</p></details>
+        <details><summary>Seberapa besar dunia yang bisa diimpor?</summary><p>Maksimal 2 GiB setelah diekstrak, 128 MiB per file, dan 80.000 entri. Siapkan ruang kosong untuk salinan dan hasil ekspor. Untuk dunia besar, pilih area kecil terlebih dahulu.</p></details>
+        <details><summary>Bisa pakai paket tekstur sendiri?</summary><p>Bisa. Impor paket tekstur ZIP atau .mcpack yang berisi tekstur PNG. Gunakan GLB atau OBJ untuk menyimpan model bertekstur.</p></details>
+        <details><summary>APK gagal dipasang atau muncul peringatan?</summary><p>Periksa versi Android, sisa penyimpanan, dan apakah file selesai diunduh. Android bisa menampilkan peringatan untuk aplikasi dari luar Play Store. Jika ragu dengan asal APK, batalkan pemasangan.</p></details>
+        <details><summary>Apa arti APK, Bedrock, .mcworld, dan chunk?</summary><p>APK adalah file pemasang aplikasi Android. Bedrock adalah edisi Minecraft yang tersedia di HP, konsol, dan Windows. File .mcworld menyimpan satu dunia Bedrock. Chunk adalah petak berukuran 16 × 16 blok di dunia itu.</p></details>
+        <details><summary>Apakah VoxelBridge aplikasi resmi Minecraft?</summary><p>VoxelBridge dibuat secara independen dan tidak berafiliasi dengan Mojang atau Microsoft.</p></details>
+        <p id="empty" hidden role="status">Topik belum ditemukan. Coba kata lain atau <button id="reset-search">lihat semua pertanyaan</button>.</p>
+      </div>
+    </section>
+    <section class="community">
+      <div class="wrap"><div><h2>Ikuti kabar <em>VoxelBridge.</em></h2><p>Dapatkan info rilis dan pembaruan di saluran WhatsApp.</p></div>
+        <a class="btn primary channel" href="https://whatsapp.com/channel/0029Vb8wbl82kNFqsRoxpf1R" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Ikuti saluran WhatsApp</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#beranda"><img src="assets/voxel.svg" width="28" height="32" alt="">VoxelBridge</a>
+    <p>VoxelBridge bukan produk resmi Minecraft dan tidak berafiliasi dengan Mojang atau Microsoft.</p>
+  </footer>
+  <div class="dock" hidden><a class="btn primary apk" title="Buka folder Google Drive" href="https://drive.google.com/drive/folders/1Qr_dJ5rwhi_8TeLukphLf7iCT_ss4GMD?usp=sharing" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Unduh APK</a></div>
+  <dialog id="film" aria-label="Demo VoxelBridge 0.6">
+    <video controls playsinline preload="none" poster="assets/poster.jpg" width="540" height="960">
+      <source src="assets/promo.mp4" type="video/mp4">
+      <track label="Indonesia" kind="captions" srclang="id" src="data:text/vtt;base64,V0VCVlRUCgoxCjAwOjAwOjAwLjE4MCAtLT4gMDA6MDA6MDIuNjIwClB1bnlhIGJhbmd1bmFuIGtlcmVuIGRpIE1pbmVjcmFmdD8KCjIKMDA6MDA6MDIuODIwIC0tPiAwMDowMDowNS44NzAKVWJhaCBqYWRpIG1vZGVsIHRpZ2EgZGltZW5zaSwKbGFuZ3N1bmcgZGFyaSBIUCEKCjMKMDA6MDA6MDYuMTAwIC0tPiAwMDowMDowOS41MjAKRGkgVm94ZWxCcmlkZ2UsIGJ1a2EgZHVuaWEKSmF2YSBhdGF1IEJlZHJvY2suCgo0CjAwOjAwOjA5LjgyMCAtLT4gMDA6MDA6MTMuNDgwClBpbGloIGFyZWFueWEsIGxhbHUgcHV0YXIKYnVhdCBsaWhhdCBzZXRpYXAgc2lzaS4KCjUKMDA6MDA6MTMuODAwIC0tPiAwMDowMDoxNi4zOTAKVGVrc3R1cm55YSB0ZXRhcCBzYXR1IGJhbmRpbmcgc2F0dS4KCjYKMDA6MDA6MTYuNzgwIC0tPiAwMDowMDoyMC43NzAKRWtzcG9yIGtlIE9CSiwgR0xCLCBTVEwuCgo3CjAwOjAwOjIxLjE0MCAtLT4gMDA6MDA6MjIuODIwCll1aywgY29iYSBWb3hlbEJyaWRnZSEK">
+    </video>
+    <a href="assets/promo.mp4" download>Unduh video</a>
+    <button class="close" aria-label="Tutup video" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+  </dialog>
+  <dialog id="edit" aria-labelledby="edit-title">
+    <button class="close" aria-label="Tutup simulasi" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="eyebrow">Simulasi di web</div>
+    <h2 id="edit-title">Coba edit blok</h2>
+    <div class="tools">
+      <div class="switch" role="group" aria-label="Alat edit"><button id="del" aria-pressed="true">Hapus</button><button id="put" aria-pressed="false">Pasang</button></div>
+      <button id="undo" disabled>Urungkan</button><button id="redo" disabled>Ulangi</button>
+    </div>
+    <div class="sim">
+      <div id="grid" role="group" aria-label="Susunan blok"></div>
+      <canvas id="v3d" width="640" height="440" tabindex="0" aria-label="Geser atau pakai tombol panah untuk memutar hasil edit"></canvas>
+    </div>
+    <p id="msg" role="status">Ketuk blok untuk menghapusnya. Geser pratinjau untuk memutar.</p>
+    <div class="actions">
+      <button class="btn secondary" id="nobar">Hapus semua barrier</button>
+      <button class="btn primary" id="obj"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Unduh OBJ</button>
+    </div>
+    <small>Di aplikasi, ekspor sebelum menutup pratinjau. Agar editan ikut tersimpan, pertahankan area, rentang Y, serta pilihan air dan kaca.</small>
+  </dialog>
+</body>
+</html>

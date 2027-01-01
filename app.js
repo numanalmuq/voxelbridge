@@ -65,7 +65,6 @@
   const editor = $('#edit');
   const film = $('#film');
   const video = film.querySelector('video');
-  $('.version').onclick = () => { version.open = true; };
   function handleHash() {
     if (location.hash === '#versi') version.open = true;
     if (location.hash === '#edit' && !editor.open) editor.showModal();
@@ -113,9 +112,10 @@
   const search = $('#cari');
   const questions = all('#questions details');
   function filter() {
-    const words = search.value.trim().toLowerCase().split(/\s+/);
+    const normalize = text => text.toLowerCase().replace(/add[ -]?on/g, 'addon');
+    const words = normalize(search.value.trim()).split(/\s+/);
     questions.forEach(q => {
-      const haystack = q.textContent.toLowerCase();
+      const haystack = normalize(q.textContent);
       q.hidden = !words.every(word => haystack.includes(word));
     });
     $('#empty').hidden = questions.some(q => !q.hidden);
@@ -128,12 +128,17 @@
     search.focus();
   };
 
-  // Keep every download and the QR code in sync with the main APK link.
-  const drive = $('.intro .apk').href;
-  all('.apk').forEach(a => { a.href = drive; });
+  // A phone cannot follow a file:// or loopback URL on the desktop.
+  const local = !/^https?:$/.test(location.protocol) ||
+    /^(localhost|127\.[0-9.]+|0\.0\.0\.0|\[::1\])$/.test(location.hostname);
   if (typeof qrcode === 'function') {
+    const url = local ? $('#drive').href : $('.intro .apk').href;
+    if (local) {
+      $('#qr figcaption').textContent = 'Pindai untuk membuka Drive';
+      $('#qr div').setAttribute('aria-label', 'Kode QR folder Google Drive');
+    }
     const qr = qrcode(0,'M');
-    qr.addData(drive);
+    qr.addData(url);
     qr.make();
     $('#qr div').innerHTML = qr.createSvgTag({cellSize:4,margin:16,scalable:true});
     $('#qr').hidden = false;

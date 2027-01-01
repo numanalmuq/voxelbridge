@@ -1,4 +1,4 @@
-// Interactive WebGL view of the same mesh as pulau-lentera.glb.
+// Interactive WebGL version of the home_island illustration bundled with the app.
 // Keep the original render until the visitor rotates the model.
 (() => {
   const root = document.getElementById('island');
